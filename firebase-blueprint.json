@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "AuditRequest": {
+      "title": "Audit Request",
+      "description": "A request for a free revenue cycle audit from a medical practice.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the requester."
+        },
+        "practiceName": {
+          "type": "string",
+          "description": "The name of the medical practice."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "The medical specialty of the practice."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The email address of the requester."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the requester."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time the request was submitted."
+        }
+      },
+      "required": ["fullName", "practiceName", "specialty", "email", "phoneNumber", "timestamp"]
+    }
+  },
+  "firestore": {
+    "auditRequests/{requestId}": {
+      "schema": "AuditRequest",
+      "description": "Collection of audit requests submitted via the website."
+    }
+  }
+}
